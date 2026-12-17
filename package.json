@@ -17,7 +17,10 @@
     "registry": "https://registry.npmjs.org/",
     "access": "public"
   },
-  "repository": "https://github.com/webex/ts-events.git",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webex/ts-events.git"
+  },
   "license": "MIT",
   "engines": {
     "node": ">=18.18.0",
