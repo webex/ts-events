@@ -23,17 +23,26 @@ description: Use when reviewing pull-request checks, builds, package entry point
 
 ## Release
 
-- On `main`, `release.yaml` runs lint and tests, then uploads `dist/`. The publish job uses that build without rebuilding it.
-- The publish job runs on a GitHub-hosted runner in the `npm-publish` environment. [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers) uses the workflow's identity to publish without a stored npm token.
-- Conventional Commits on `main` determine whether semantic-release publishes and which version increment applies.
-- The release configuration publishes to npm and commits its configured release assets.
+- semantic-release runs on pushes to `main`.
+- The next version is derived from Conventional Commit types on merged commits.
+- The workflow publishes to the public npm registry through npm Trusted Publishing (GitHub OIDC).
+  The npm trusted publisher is bound to the `webex/ts-events` repository, the `release.yaml` workflow file, and the `npm-publish` environment.
+- The `validate-and-build` job runs lint, tests, and build on a GitHub-hosted runner with read-only permissions and no publish credentials, then uploads `dist/` as an artifact.
+- The `release` job runs on a GitHub-hosted runner because npm does not support Trusted Publishing on self-hosted runners.
+  It requests `id-token: write`, installs dependencies with `--ignore-scripts`, downloads the `dist/` artifact without rebuilding, and runs `yarn release`.
+- semantic-release pushes the release commit and version tag before it publishes to npm.
+  If the tag exists but npm does not have that version, rerunning can skip the upload. Treat this as a release incident.
+- The release commit includes the updated changelog and package manifest, plus any lockfile changes.
 - Treat changes to `src/index.ts`, exported signatures, entry points, bundles, or runtime dependencies as compatibility-sensitive.
 
-## Failure triage and safety
+## Failure triage
 
-- Fix deterministic lint, test, type, or build failures. Do not rerun them hoping for a different result.
-- Retry only failures supported by evidence of transient runner, registry, or network problems.
-- If a release fails, check whether its Git tag and npm version exist before retrying. If the tag exists but the npm version does not, stop and coordinate recovery.
-- Treat a release failure on `main` as a coordinated delivery issue.
-- Never expose workflow tokens or publish credentials.
+- **Build or test failure in a PR** — fix the issue before rerunning.
+- **Infrastructure failure** (runner, registry, or network) — rerun after it recovers.
+- **Release failure on `main`** — check the Git tag and the exact npm version before retrying.
+
+## Safety
+
+- Never expose or log CI secrets.
+- Do not add a stored npm publish token to the workflow.
 - Do not run semantic-release or npm publishing locally unless the user explicitly requests a coordinated release.

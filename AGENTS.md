@@ -140,7 +140,7 @@ Path-scoped detail lives in [.github/instructions/code-review.instructions.md](.
 ## CI/CD
 
 - Pull requests run `yarn test:lint` and `yarn test:coverage` in GitHub Actions.
-- Pushes to `main` validate, build, and release through npm Trusted Publishing.
+- The release workflow checks and builds the package. A separate job publishes that build on `main` through npm Trusted Publishing.
 
 Path-scoped detail lives in [.github/instructions/ci-cd.instructions.md](.github/instructions/ci-cd.instructions.md).
 
