@@ -1,3 +1,10 @@
+## [1.2.2-trusted-publishing.1](https://github.com/webex/ts-events/compare/v1.2.1...v1.2.2-trusted-publishing.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* trigger trusted publishing test release ([947eaf7](https://github.com/webex/ts-events/commit/947eaf7cdd6a4a928303ef22e9192904cb235f02))
+
 ## [1.2.1](https://github.com/webex/ts-events/compare/v1.2.0...v1.2.1) (2025-07-09)
 
 
