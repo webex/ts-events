@@ -33,6 +33,7 @@
     "mkdir",
     "multistream",
     "ndarray",
+    "OIDC",
     "Onnx",
     "onnxruntime",
     "prettierignore",
